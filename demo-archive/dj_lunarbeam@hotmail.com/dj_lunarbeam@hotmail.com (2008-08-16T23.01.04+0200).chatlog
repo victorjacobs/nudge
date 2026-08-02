@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<chat xmlns="http://purl.org/net/ulf/ns/0.4-02" account="archive.hero@hotmail.com" service="MSN"><event type="windowOpened" sender="archive.hero@hotmail.com" time="2008-08-16T23:01:04+02:00"/>
+<message sender="archive.hero@hotmail.com" time="2008-08-16T21:01:04.000Z"><div><span style="font-family: Segoe UI; font-size: 11pt;">what was that last track</span></div></message>
+<message sender="dj_lunarbeam@hotmail.com" time="2008-08-16T21:01:31.000Z" alias="DJ LunarBeam ♪ now playing: something legally obtained"><div><span style="font-family: Segoe UI; font-size: 11pt;">the one with the synth or the other one with the synth</span></div></message>
+<message sender="archive.hero@hotmail.com" time="2008-08-16T21:01:58.000Z"><div><span style="font-family: Segoe UI; font-size: 11pt;">yes</span></div></message>
+<message sender="dj_lunarbeam@hotmail.com" time="2008-08-16T21:02:25.000Z" alias="DJ LunarBeam ♪ now playing: something legally obtained"><div><span style="font-family: Segoe UI; font-size: 11pt;">helpful as always</span></div></message>
+<event type="windowClosed" sender="archive.hero@hotmail.com" time="2008-08-16T23:01:04+02:00"/>
+</chat>

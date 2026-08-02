@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<chat xmlns="http://purl.org/net/ulf/ns/0.4-02" account="archive.hero@hotmail.com" service="MSN"><event type="windowOpened" sender="archive.hero@hotmail.com" time="2008-04-05T13:10:32+02:00"/>
+<message sender="archive.hero@hotmail.com" time="2008-04-05T11:10:32.000Z"><div><span style="font-family: Segoe UI; font-size: 11pt;">weather says rain</span></div></message>
+<message sender="x_sk8r_lex_x@hotmail.com" time="2008-04-05T11:10:59.000Z" alias="xX Lex Xx  //  homework is temporary, kickflips are forever"><div><span style="font-family: Segoe UI; font-size: 11pt;">indoor arcade then</span></div></message>
+<message sender="archive.hero@hotmail.com" time="2008-04-05T11:11:26.000Z"><div><span style="font-family: Segoe UI; font-size: 11pt;">air hockey tournament?</span></div></message>
+<message sender="x_sk8r_lex_x@hotmail.com" time="2008-04-05T11:11:53.000Z" alias="xX Lex Xx  //  homework is temporary, kickflips are forever"><div><span style="font-family: Segoe UI; font-size: 11pt;">prepare to lose with dignity</span></div></message>
+<event type="windowClosed" sender="archive.hero@hotmail.com" time="2008-04-05T13:10:32+02:00"/>
+</chat>

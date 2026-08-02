@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<chat xmlns="http://purl.org/net/ulf/ns/0.4-02" account="archive.hero@hotmail.com" service="MSN"><event type="windowOpened" sender="archive.hero@hotmail.com" time="2007-09-08T16:20:11+02:00"/>
+<message sender="pixelpirate@hotmail.com" time="2007-09-08T14:20:11.000Z" alias="PixelPirate // currently respawning"><div><span style="font-family: Segoe UI; font-size: 11pt;">server is up</span></div></message>
+<message sender="archive.hero@hotmail.com" time="2007-09-08T14:20:38.000Z"><div><span style="font-family: Segoe UI; font-size: 11pt;">joining now</span></div></message>
+<message sender="pixelpirate@hotmail.com" time="2007-09-08T14:21:05.000Z" alias="PixelPirate // currently respawning"><div><span style="font-family: Segoe UI; font-size: 11pt;">password is waffles</span></div></message>
+<message sender="archive.hero@hotmail.com" time="2007-09-08T14:21:32.000Z"><div><span style="font-family: Segoe UI; font-size: 11pt;">excellent security</span></div></message>
+<message sender="pixelpirate@hotmail.com" time="2007-09-08T14:21:59.000Z" alias="PixelPirate // currently respawning"><div><span style="font-family: Segoe UI; font-size: 11pt;">nobody will ever guess</span></div></message>
+<event type="windowClosed" sender="archive.hero@hotmail.com" time="2007-09-08T16:20:11+02:00"/>
+</chat>

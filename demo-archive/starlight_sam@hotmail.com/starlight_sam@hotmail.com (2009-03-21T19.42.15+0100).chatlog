@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<chat xmlns="http://purl.org/net/ulf/ns/0.4-02" account="archive.hero@hotmail.com" service="MSN"><event type="windowOpened" sender="archive.hero@hotmail.com" time="2009-03-21T19:42:15+01:00"/>
+<message sender="archive.hero@hotmail.com" time="2009-03-21T18:42:15.000Z"><div><span style="font-family: Segoe UI; font-size: 11pt;">movie night?</span></div></message>
+<message sender="starlight_sam@hotmail.com" time="2009-03-21T18:42:42.000Z" alias="★ Sam // saving the galaxy one mixtape at a time ★"><div><span style="font-family: Segoe UI; font-size: 11pt;">yes but no three hour director cuts this time</span></div></message>
+<message sender="archive.hero@hotmail.com" time="2009-03-21T18:43:09.000Z"><div><span style="font-family: Segoe UI; font-size: 11pt;">that removes all my options</span></div></message>
+<message sender="starlight_sam@hotmail.com" time="2009-03-21T18:43:36.000Z" alias="★ Sam // saving the galaxy one mixtape at a time ★"><div><span style="font-family: Segoe UI; font-size: 11pt;">pick something with explosions and a runtime under 100 minutes</span></div></message>
+<message sender="archive.hero@hotmail.com" time="2009-03-21T18:44:03.000Z"><div><span style="font-family: Segoe UI; font-size: 11pt;">challenge accepted</span></div></message>
+<message sender="starlight_sam@hotmail.com" time="2009-03-21T18:44:30.000Z" alias="★ Sam // saving the galaxy one mixtape at a time ★"><div><span style="font-family: Segoe UI; font-size: 11pt;">brb making popcorn</span></div></message>
+<event type="windowClosed" sender="archive.hero@hotmail.com" time="2009-03-21T19:42:15+01:00"/>
+</chat>

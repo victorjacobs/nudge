@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<chat xmlns="http://purl.org/net/ulf/ns/0.4-02" account="archive.hero@hotmail.com" service="MSN"><event type="windowOpened" sender="archive.hero@hotmail.com" time="2007-03-04T10:22:17+01:00"/>
+<message sender="captain_pancake@hotmail.com" time="2007-03-04T09:22:17.000Z" alias="Captain Pancake (brb, breakfast)"><div><span style="font-family: Segoe UI; font-size: 11pt;">important question</span></div></message>
+<message sender="archive.hero@hotmail.com" time="2007-03-04T09:22:44.000Z"><div><span style="font-family: Segoe UI; font-size: 11pt;">go ahead</span></div></message>
+<message sender="captain_pancake@hotmail.com" time="2007-03-04T09:23:11.000Z" alias="Captain Pancake (brb, breakfast)"><div><span style="font-family: Segoe UI; font-size: 11pt;">pancakes or waffles</span></div></message>
+<message sender="archive.hero@hotmail.com" time="2007-03-04T09:23:38.000Z"><div><span style="font-family: Segoe UI; font-size: 11pt;">waffles have structural integrity</span></div></message>
+<message sender="captain_pancake@hotmail.com" time="2007-03-04T09:24:05.000Z" alias="Captain Pancake (brb, breakfast)"><div><span style="font-family: Segoe UI; font-size: 11pt;">friendship temporarily suspended</span></div></message>
+<event type="windowClosed" sender="archive.hero@hotmail.com" time="2007-03-04T10:22:17+01:00"/>
+</chat>

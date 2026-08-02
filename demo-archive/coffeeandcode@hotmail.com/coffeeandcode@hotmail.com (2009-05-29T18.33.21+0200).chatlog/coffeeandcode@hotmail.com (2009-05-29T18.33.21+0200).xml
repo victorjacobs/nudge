@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<chat xmlns="http://purl.org/net/ulf/ns/0.4-02" account="archive.hero@hotmail.com" service="MSN"><event type="windowOpened" sender="archive.hero@hotmail.com" time="2009-05-29T18:33:21+02:00"/>
+<message sender="coffeeandcode@hotmail.com" time="2009-05-29T16:33:21.000Z" alias="Maya ☕ compiling... please wait"><div><span style="font-family: Segoe UI; font-size: 11pt;">the app finally builds</span></div></message>
+<message sender="archive.hero@hotmail.com" time="2009-05-29T16:33:48.000Z"><div><span style="font-family: Segoe UI; font-size: 11pt;">ship it before it changes its mind</span></div></message>
+<message sender="coffeeandcode@hotmail.com" time="2009-05-29T16:34:15.000Z" alias="Maya ☕ compiling... please wait"><div><span style="font-family: Segoe UI; font-size: 11pt;">too late i renamed one variable</span></div></message>
+<message sender="archive.hero@hotmail.com" time="2009-05-29T16:34:42.000Z"><div><span style="font-family: Segoe UI; font-size: 11pt;">see you next week</span></div></message>
+<event type="windowClosed" sender="archive.hero@hotmail.com" time="2009-05-29T18:33:21+02:00"/>
+</chat>
