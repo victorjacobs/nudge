@@ -22,8 +22,10 @@
 - Early message rows contain only email addresses. Recover the contact's display name from nearby sign-in, sign-out, away, and return status rows; an identifying status may occur after the messages.
 - Later logs are XML, either a `.chatlog` file or a `.chatlog` bundle directory containing an `.xml` file.
 - Parsers live in `lib/archive.ts`. Paths received from the browser must stay confined beneath `MSN_LOG_DIR`.
+- Discovery indexing lives in `lib/discovery.ts` and writes only to ignored `.nudge/`, never to the archive.
 
 ## Product direction
 
 - Recreate the Windows Live Messenger 8 era with CSS and native UI, while keeping browsing and reading practical.
 - Primary flow: choose a contact, choose a dated session, read/filter its messages.
+- Discovery flow: build an incremental local index, search all messages, resurface random/seasonal sessions, browse the timeline, and inspect notable-session heuristics.

@@ -6,11 +6,11 @@
     "node": ">=22.13.0"
   },
   "scripts": {
-    "dev": "next dev",
-    "dev:demo": "MSN_LOG_DIR=\"$PWD/demo-archive\" MSN_ACCOUNT=\"archive.hero@hotmail.com\" MSN_PROFILE_NAME=\"Screenshot Hero\" next dev",
+    "dev": "next dev --webpack --port 3001",
+    "dev:demo": "MSN_LOG_DIR=\"$PWD/demo-archive\" MSN_ACCOUNT=\"archive.hero@hotmail.com\" MSN_PROFILE_NAME=\"Screenshot Hero\" next dev --webpack --port 3001",
     "demo:generate": "node scripts/generate-demo-archive.mjs",
     "build": "next build --webpack",
-    "start": "next start",
+    "start": "next start --port 3001",
     "lint": "eslint . --ignore-pattern .next"
   },
   "dependencies": {

@@ -20,6 +20,7 @@ export type Session = {
   dateLabel: string;
   format: "HTML" | "XML";
   size: number;
+  mtimeMs: number;
 };
 
 export type Message = {
@@ -36,7 +37,7 @@ function requireArchiveRoot() {
   return path.resolve(/*turbopackIgnore: true*/ archiveRoot);
 }
 
-async function getArchiveRoot() {
+export async function getArchiveRoot() {
   return fs.realpath(requireArchiveRoot());
 }
 
@@ -105,6 +106,7 @@ export async function listSessions(contactId: string): Promise<Session[]> {
           dateLabel: date.slice(0, 10),
           format: entry.name.endsWith(".AdiumHTMLLog") ? "HTML" as const : "XML" as const,
           size: stat.size,
+          mtimeMs: stat.mtimeMs,
         };
       }),
   );

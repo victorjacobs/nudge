@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { MessengerMenu, MessengerTitleBar } from "./messenger-chrome";
 
 type Contact = {
   id: string;
@@ -64,9 +65,11 @@ export function MessengerArchive() {
         setContacts(nextContacts);
         setOwnerAddress(nextOwnerAddress);
         setProfileName(nextProfileName);
-        if (nextContacts[0]) {
+        const requestedContact = new URLSearchParams(window.location.search).get("contact");
+        const initialContact = nextContacts.find((contact) => contact.id === requestedContact) ?? nextContacts[0];
+        if (initialContact) {
           setLoading("Finding conversations…");
-          setSelectedContactId(nextContacts[0].id);
+          setSelectedContactId(initialContact.id);
         } else {
           setLoading("");
         }
@@ -83,9 +86,11 @@ export function MessengerArchive() {
     getJson<{ sessions: Session[] }>(`/api/sessions?contact=${encodeURIComponent(selectedContactId)}`)
       .then(({ sessions: nextSessions }) => {
         setSessions(nextSessions);
-        if (nextSessions[0]) {
+        const requestedSession = new URLSearchParams(window.location.search).get("session");
+        const initialSession = nextSessions.find((session) => session.id === requestedSession) ?? nextSessions[0];
+        if (initialSession) {
           setLoading("Loading conversation…");
-          setSelectedSessionId(nextSessions[0].id);
+          setSelectedSessionId(initialSession.id);
         } else {
           setSelectedSessionId("");
           setLoading("");
@@ -154,24 +159,8 @@ export function MessengerArchive() {
   return (
     <main className="desktop">
       <section className="messenger-window" aria-label="Nudge MSN Messenger archive">
-        <header className="title-bar">
-          <div className="msn-mark" aria-hidden="true">
-            <i className="wing wing-blue" />
-            <i className="wing wing-green" />
-            <i className="wing wing-red" />
-            <i className="wing wing-yellow" />
-          </div>
-          <div className="title-copy">
-            <strong>Nudge</strong>
-            <span>MSN Messenger archive · {ownerAddress}</span>
-          </div>
-          <div className="window-controls" aria-hidden="true"><span>—</span><span>□</span><span>×</span></div>
-        </header>
-
-        <nav className="menu-bar" aria-label="Application menu">
-          <span>File</span><span>Contacts</span><span>Actions</span><span>Tools</span><span>Help</span>
-          <b><i /> Read-only archive</b>
-        </nav>
+        <MessengerTitleBar subtitle={`MSN Messenger archive · ${ownerAddress}`} />
+        <MessengerMenu active="archive" />
 
         <div className="app-body">
           <aside className="contact-panel">

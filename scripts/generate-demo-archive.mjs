@@ -38,8 +38,8 @@ const contacts = [
           ["owner", "how many megapixels"],
           ["contact", "TEN. basically cinema"],
           ["owner", "take a photo of the moon immediately"],
-          ["contact", "it is currently a white dot but an artistic white dot"],
-          ["owner", "upload it with a 14 paragraph blog post"],
+          ["contact", "it is currently a white dot but an artistic white dot https://example.com/moon.jpg"],
+          ["owner", "upload it with a 14 paragraph blog post at https://example.com/moon-review"],
         ],
       },
       {
