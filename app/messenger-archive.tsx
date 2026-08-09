@@ -27,6 +27,13 @@ type Message = {
   direction: "incoming" | "outgoing" | "system";
 };
 
+type ContactsResponse = {
+  contacts: Contact[];
+  ownerAddress: string;
+  profileName: string;
+  indexed: boolean;
+};
+
 async function getJson<T>(url: string): Promise<T> {
   const response = await fetch(url);
   const data = await response.json();
@@ -56,15 +63,17 @@ export function MessengerArchive() {
   const [contactQuery, setContactQuery] = useState("");
   const [messageQuery, setMessageQuery] = useState("");
   const [year, setYear] = useState("all");
+  const [indexing, setIndexing] = useState(false);
   const [loading, setLoading] = useState("Opening your archive…");
   const [error, setError] = useState("");
 
   useEffect(() => {
-    getJson<{ contacts: Contact[]; ownerAddress: string; profileName: string }>("/api/contacts")
-      .then(({ contacts: nextContacts, ownerAddress: nextOwnerAddress, profileName: nextProfileName }) => {
+    getJson<ContactsResponse>("/api/contacts")
+      .then(({ contacts: nextContacts, ownerAddress: nextOwnerAddress, profileName: nextProfileName, indexed }) => {
         setContacts(nextContacts);
         setOwnerAddress(nextOwnerAddress);
         setProfileName(nextProfileName);
+        setIndexing(!indexed);
         const requestedContact = new URLSearchParams(window.location.search).get("contact");
         const initialContact = nextContacts.find((contact) => contact.id === requestedContact) ?? nextContacts[0];
         if (initialContact) {
@@ -79,6 +88,29 @@ export function MessengerArchive() {
         setLoading("");
       });
   }, []);
+
+  useEffect(() => {
+    if (!indexing) return;
+
+    const timer = window.setInterval(async () => {
+      try {
+        const status = await getJson<{ ready: boolean; phase: string }>("/api/discover/status");
+        if (status.phase === "Failed") {
+          setIndexing(false);
+          return;
+        }
+        if (!status.ready) return;
+
+        const { contacts: indexedContacts } = await getJson<ContactsResponse>("/api/contacts");
+        setContacts(indexedContacts);
+        setIndexing(false);
+      } catch {
+        setIndexing(false);
+      }
+    }, 800);
+
+    return () => window.clearInterval(timer);
+  }, [indexing]);
 
   useEffect(() => {
     if (!selectedContactId) return;
@@ -270,7 +302,7 @@ export function MessengerArchive() {
               <div className="compose-toolbar"><b>A</b><span>☺</span><span>🎁</span><span>✍</span><i /> <span>🔔 Nudge</span></div>
               <div className="compose-area"><span>This is a read-only memory. Nothing can be sent or changed.</span><button disabled>Send</button></div>
             </div>
-            <footer className="status-bar"><span><i /> Connected to your local archive</span><span>{messages.length.toLocaleString()} messages · {selectedSession?.format ?? "—"} format</span></footer>
+            <footer className="status-bar"><span><i /> {indexing ? "Building local index…" : "Connected to your local archive"}</span><span>{messages.length.toLocaleString()} messages · {selectedSession?.format ?? "—"} format</span></footer>
           </section>
         </div>
       </section>

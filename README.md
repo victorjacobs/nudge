@@ -2,12 +2,13 @@
 
 Nudge is a private, local viewer for old Adium MSN Messenger chat logs. It recreates the Windows Live Messenger 8 era while making a large archive practical to browse.
 
-It reads logs directly from disk, on demand. Discovery can build an optional local search index beside the app; there is no upload, analytics, or write path back into the archive.
+It treats the original logs as an immutable source and builds a disposable local SQLite read model beside the app. There is no upload, analytics, or write path back into the archive.
 
 ## Features
 
 - Windows Live Messenger 8-inspired interface
 - Contact list ordered by conversation count
+- Cross-session display-name recovery from message and presence history
 - Conversation browsing by contact, year, and date
 - Search within the open conversation
 - Full-archive search with contact and year filters
@@ -75,7 +76,9 @@ npm run dev
 
 `MSN_LOG_DIR` should point at the directory containing one subdirectory per contact. Nudge never modifies that directory.
 
-Open **Discover** and choose **Build discovery index** to enable full-archive search and resurfacing. The incremental SQLite index is stored under ignored `.nudge/`, separately for each configured archive. Refreshing it only reads source logs whose size or modification time changed.
+Nudge starts indexing automatically when the main archive opens. Until the first index is ready, the main view reads the source logs directly; subsequent contact, session, and message reads come from SQLite. Open **Discover** to monitor or manually refresh the index.
+
+The incremental index is stored under ignored, owner-only `.nudge/`, separately for each configured archive. It contains a searchable local copy of parsed messages, so treat that directory as private. Deleting it is safe and causes Nudge to rebuild it; refreshing only reads source logs whose size or modification time changed.
 
 ## Supported archive layouts
 

@@ -23,6 +23,7 @@
 - Later logs are XML, either a `.chatlog` file or a `.chatlog` bundle directory containing an `.xml` file.
 - Parsers live in `lib/archive.ts`. Paths received from the browser must stay confined beneath `MSN_LOG_DIR`.
 - Discovery indexing lives in `lib/discovery.ts` and writes only to ignored `.nudge/`, never to the archive.
+- Main archive APIs prefer the completed SQLite read model and fall back to raw parsing during the first index build.
 
 ## Product direction
 

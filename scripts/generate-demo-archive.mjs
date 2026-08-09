@@ -23,6 +23,7 @@ const contacts = [
       {
         date: "2006-06-03",
         format: "html",
+        omitStatus: true,
         messages: [
           ["owner", "did you finish the history presentation?"],
           ["contact", "yes but every slide has a different transition"],
@@ -213,7 +214,9 @@ function htmlLog(contact, session) {
     const time = `${String(startHour).padStart(2, "0")}:${String(10 + index).padStart(2, "0")}:${String(12 + index * 3).padStart(2, "0")}`;
     return `<div class="${direction}"><span class="timestamp">${time}</span> <span class="sender">${sender}: </span><pre class="message">${escapeHtml(body)}</pre></div>`;
   });
-  rows.push(`<div class="status">${escapeHtml(contact.alias)} heeft zich afgemeld (${startHour}:${10 + session.messages.length}:59)</div>`);
+  if (!session.omitStatus) {
+    rows.push(`<div class="status">${escapeHtml(contact.alias)} heeft zich afgemeld (${startHour}:${10 + session.messages.length}:59)</div>`);
+  }
 
   return `﻿${rows.join("\n")}\n`;
 }

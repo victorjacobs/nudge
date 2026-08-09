@@ -26,6 +26,7 @@ export type Session = {
 export type Message = {
   sender: string;
   alias?: string;
+  aliasSource?: "message" | "status";
   time: string;
   body: string;
   direction: "incoming" | "outgoing" | "system";
@@ -150,9 +151,11 @@ function parseXml(content: string): Message[] {
     const body = cleanText(node.text());
     if (!body) return;
 
+    const alias = node.attr("alias") || undefined;
     messages.push({
       sender,
-      alias: node.attr("alias") || undefined,
+      alias,
+      aliasSource: alias ? "message" : undefined,
       time: rawTime.includes("T") ? rawTime.slice(11, 19) : rawTime,
       body,
       direction: sender.toLowerCase() === ownerAddress ? "outgoing" : "incoming",
@@ -199,6 +202,7 @@ function parseHtml(content: string): Message[] {
     messages.push({
       sender: sender || (node.hasClass("send") ? ownerAddress : "Unknown"),
       alias: node.hasClass("receive") ? nearestAlias?.alias : undefined,
+      aliasSource: node.hasClass("receive") && nearestAlias?.alias ? "status" : undefined,
       time: cleanText(node.find(".timestamp").first().text()),
       body,
       direction: node.hasClass("send") ? "outgoing" : "incoming",
